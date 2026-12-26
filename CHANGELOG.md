@@ -1,3 +1,15 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+## [1.4.0](https://github.com/appium/releaser/compare/@appium/releaser@1.3.0...@appium/releaser@1.4.0) (2026-12-26)
+
+### Features
+
+* release repositories without workspaces, and release the tool with itself ([#6](https://github.com/appium/releaser/issues/6)) ([0143212](https://github.com/appium/releaser/commit/0143212dddac9aa8727ee9720f03068afb8e7210))
+
+
 ## [1.3.0](https://github.com/appium/releaser/compare/v1.2.0...v1.3.0) (2026-12-26)
 
 ### Features
