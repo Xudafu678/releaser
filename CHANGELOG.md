@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.5.0](https://github.com/appium/releaser/compare/v1.4.1...v1.5.0) (2026-12-26)
+
+### Features
+
+* configurable tag names, bundled dependencies and a hardened release ([#8](https://github.com/appium/releaser/issues/8)) ([3e4ae92](https://github.com/appium/releaser/commit/3e4ae921f1c77fb5dd51bf206665228f86e018b9))
+
+
 ## [1.4.1](https://github.com/appium/releaser/compare/@appium/releaser@1.4.0...@appium/releaser@1.4.1) (2026-12-26)
 
 ### Miscellaneous Chores
