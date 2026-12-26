@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/appium/releaser/compare/v1.2.0...v1.3.0) (2026-12-26)
+
+### Features
+
+* declare release assets and add the upload-assets command ([#5](https://github.com/appium/releaser/issues/5)) ([026d266](https://github.com/appium/releaser/commit/026d26651a7c646d887c163f4b24bd104fd59a44))
+
 ## [1.2.0](https://github.com/appium/releaser/compare/v1.1.1...v1.2.0) (2026-12-26)
 
 ### Features
