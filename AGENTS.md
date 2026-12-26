@@ -9,6 +9,23 @@ finishing. `npm run replay -- <repo>` compares plans with the release history of
 changing what gets released or to what version. With `--apply` it also compares the files `version` writes, using
 the `node_modules` of that checkout for its scripts.
 
+## Releases
+
+A merge to `main` releases the package with its own code (`.github/workflows/publish.js.yml`). The commit subjects
+that land on `main` pick the version. When squash-merging a PR of one commit, GitHub proposes the commit's subject
+instead of the PR title, so check it. Any change outside `.github/` and `test/` releases at least a patch, except
+`build(deps-dev)` commits.
+
+If a bug blocks the release of its own fix, let that PR also replace the command of the `Release` step, to run an
+earlier version, 1.4.0 or later. It installs through Socket Firewall, as the other dependencies are:
+
+```bash
+sfw npm install --prefix "$RUNNER_TEMP/releaser" @appium/releaser@<version>
+"$RUNNER_TEMP/releaser/node_modules/.bin/appium-releaser" release
+```
+
+Unlike a release from your machine, this keeps provenance and needs no one-time password. Change it back afterwards.
+
 ## Documentation
 
 Keep `README.md` to what is needed to start using the tool; details go into `docs/`.

@@ -28,12 +28,19 @@ type Manifest = {
   workspaces?: string[] | {packages?: string[]};
 } & Partial<Record<(typeof DEPENDENCY_FIELDS)[number], Record<string, string>>>;
 
-/** Workspaces declared by the root manifest, sorted by directory. */
+/** Workspaces declared by the root manifest, sorted by directory; without any, the public root package. */
 export async function readWorkspaces(source: FileSource): Promise<Workspace[]> {
-  const {workspaces: declared} = await readManifest(source, 'package.json');
+  const root = await readManifest(source, 'package.json');
+  const declared = root.workspaces;
   const patterns = Array.isArray(declared) ? declared : (declared?.packages ?? []);
   if (!patterns.length) {
-    throw new Error('No workspaces are declared in package.json');
+    // A private root is usually a container whose packages are listed elsewhere, e.g. in `lerna.json`.
+    if (!root.name || !root.version || root.private) {
+      throw new Error(
+        'package.json declares no "workspaces", so the root package needs a "name" and a "version", and must not be private',
+      );
+    }
+    return [createWorkspace('.', root.name, root.version, root)];
   }
   const files = await source.listFiles();
   const dirs = files
@@ -66,8 +73,12 @@ async function readWorkspace(source: FileSource, dir: string): Promise<Workspace
     }
     throw new Error(`${dir}/package.json needs a "name" and a "version", or "private": true`);
   }
+  return createWorkspace(dir, name, version, manifest);
+}
+
+function createWorkspace(dir: string, name: string, version: string, manifest: Manifest): Workspace {
   if (!PACKAGE_NAME.test(name)) {
-    throw new Error(`${dir}/package.json has an invalid "name": ${JSON.stringify(name)}`);
+    throw new Error(`${path.posix.join(dir, 'package.json')} has an invalid "name": ${JSON.stringify(name)}`);
   }
   const dependencies = new Map<string, string>();
   for (const field of DEPENDENCY_FIELDS) {
@@ -79,5 +90,5 @@ async function readWorkspace(source: FileSource, dir: string): Promise<Workspace
       }
     }
   }
-  return {name, dir, version, private: isPrivate, dependencies};
+  return {name, dir, version, private: manifest.private ?? false, dependencies};
 }
