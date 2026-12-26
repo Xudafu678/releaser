@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/appium/releaser/compare/@appium/releaser@1.4.0...@appium/releaser@1.4.1) (2026-12-26)
+
+### Miscellaneous Chores
+
+* fix the package.json fields that npm corrects on publish ([#7](https://github.com/appium/releaser/issues/7)) ([f707461](https://github.com/appium/releaser/commit/f707461484e21d16afe3ca36b47fda98c3774872))
+
+
 ## [1.4.0](https://github.com/appium/releaser/compare/@appium/releaser@1.3.0...@appium/releaser@1.4.0) (2026-12-26)
 
 ### Features
