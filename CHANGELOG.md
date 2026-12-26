@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/appium/releaser/compare/v1.1.1...v1.2.0) (2026-12-26)
+
+### Features
+
+* add the publish, github-release and release commands ([#4](https://github.com/appium/releaser/issues/4)) ([6bde5f8](https://github.com/appium/releaser/commit/6bde5f8a23e43188e437ecf92df1ad6ad09daee7))
+
 ## [1.1.1](https://github.com/appium/releaser/compare/v1.1.0...v1.1.1) (2026-12-26)
 
 ### Bug Fixes
