@@ -16,8 +16,11 @@ that land on `main` pick the version. When squash-merging a PR of one commit, Gi
 instead of the PR title, so check it. Any change outside `.github/` and `test/` releases at least a patch, except
 `build(deps-dev)` commits.
 
-If a bug blocks the release of its own fix, let that PR also replace the command of the `Release` step, to run an
-earlier version, 1.4.0 or later. It installs through Socket Firewall, as the other dependencies are:
+Tests run in a job of their own, without the permissions to push or publish, which the release job has. Actions are
+pinned to commit SHAs, with the version in a comment for Dependabot; the reusable workflows of `appium` follow `main`.
+
+If a bug blocks the release of its own fix, let that PR also replace the `node bin/appium-releaser.js release` line, to run an
+earlier version that knows every key of `releaser.config.json`. It installs through Socket Firewall, as the other dependencies are:
 
 ```bash
 sfw npm install --prefix "$RUNNER_TEMP/releaser" @appium/releaser@<version>
@@ -54,9 +57,13 @@ Keep `README.md` to what is needed to start using the tool; details go into `doc
 ## Constraints
 
 - Stay compatible with `lerna`, so that going back is a plain revert: annotated `name@version` tags, `chore: publish`
-  commits, the same `CHANGELOG.md` layout.
-- Keep dependencies minimal and at their latest release. A new one must clearly pay for itself; prefer Node built-ins,
-  the `git`/`npm`/`gh` CLIs or a few lines of our own.
+  commits, the same `CHANGELOG.md` layout. `tagFormat` is for single packages, as this one, which tags `v{version}`.
+- Keep dependencies minimal and current. A new one must clearly pay for itself; prefer Node built-ins, the
+  `git`/`npm`/`gh` CLIs or a few lines of our own.
+- `dependencies` ship inside the package (`bundleDependencies`), so users get the tree the release was built with.
+  A fix in a transitive dependency reaches them only with a new release, e.g. of a `chore:` commit.
+- `.npmrc` leaves out versions younger than 3 days, `@appium/*` excepted. For an urgent security fix, add the package
+  to `min-release-age-exclude` for as long as needed.
 - TypeScript and its settings come from `@appium/tsconfig`; do not declare `typescript` here.
 - Node 24+. There is no lockfile.
 
