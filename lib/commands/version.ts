@@ -9,7 +9,7 @@ import type {Plan, PlannedRelease} from '../planning/index.js';
 import {formatReleaseMessage} from '../versions/index.js';
 import {planRelease, type PlanReleaseOptions} from './plan.js';
 
-const REMOTE = 'origin';
+export const REMOTE = 'origin';
 const LOCKFILE = 'package-lock.json';
 
 /** What to release, and whether to publish it. */
@@ -28,7 +28,15 @@ export interface VersionResult extends Plan {
  * Versions the packages that need a release: writes manifests, lockfile and changelogs, then commits,
  * tags and pushes. A failure leaves the branch as it was.
  */
-export async function versionRelease(options: VersionReleaseOptions): Promise<VersionResult> {
+export function versionRelease(options: VersionReleaseOptions): Promise<VersionResult> {
+  return versionCheckedRelease(options);
+}
+
+/** `versionRelease` with a say on the plan: `checkPlan` runs before anything is written and may throw. */
+export async function versionCheckedRelease(
+  options: VersionReleaseOptions,
+  checkPlan?: (plan: Plan) => void,
+): Promise<VersionResult> {
   const {root, config, dryRun} = options;
   const repository = new GitRepository(root);
   const uncommitted = await repository.listUncommitted();
@@ -42,6 +50,7 @@ export async function versionRelease(options: VersionReleaseOptions): Promise<Ve
     return superseded;
   }
   const plan = await planRelease(options);
+  checkPlan?.(plan);
   if (!plan.releases.length) {
     return {outcome: 'nothing', ...plan};
   }

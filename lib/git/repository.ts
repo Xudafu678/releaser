@@ -25,6 +25,16 @@ export class GitRepository {
     return (await this.run('rev-parse', '--is-shallow-repository')).trim() === 'true';
   }
 
+  async getRemoteUrl(remote: string): Promise<string> {
+    return (await this.run('remote', 'get-url', remote)).trim();
+  }
+
+  /** Unset if `ref` has no such file. */
+  async findFile(ref: string, file: string): Promise<string | undefined> {
+    const found = await this.listLines('ls-tree', '--name-only', ref, '--', file);
+    return found.length ? this.run('show', `${ref}:${file}`) : undefined;
+  }
+
   /** The files of `ref`, without checking it out. */
   snapshot(ref: string): {listFiles(): Promise<string[]>; readFile(file: string): Promise<string>} {
     return {
@@ -84,6 +94,19 @@ export class GitRepository {
   /** Whether the branch that `isBehind` fetched last holds `commit`. */
   async isFetched(commit: string): Promise<boolean> {
     return Number(await this.run('rev-list', '--count', `FETCH_HEAD..${commit}`)) === 0;
+  }
+
+  /** Subjects of the commits that the fetched branch has and HEAD lacks. */
+  listFetchedSubjects(): Promise<string[]> {
+    return this.listLines('log', '--format=%s', 'HEAD..FETCH_HEAD');
+  }
+
+  async fastForward(): Promise<void> {
+    await this.run('merge', '--quiet', '--ff-only', 'FETCH_HEAD');
+  }
+
+  async fetchTags(remote: string): Promise<void> {
+    await this.run('fetch', '--quiet', '--tags', remote);
   }
 
   async stage(files: string[]): Promise<void> {
