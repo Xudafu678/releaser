@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/appium/releaser/compare/v1.1.0...v1.1.1) (2026-12-26)
+
+### Bug Fixes
+
+* require schemaRev and harden the version command ([#3](https://github.com/appium/releaser/issues/3)) ([0f2821e](https://github.com/appium/releaser/commit/0f2821e5d755b6648b5bc5bcc44a13abd10d67b5))
+
 ## [1.1.0](https://github.com/appium/releaser/compare/v1.0.0...v1.1.0) (2026-12-26)
 
 ### Features
