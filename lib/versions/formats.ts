@@ -29,7 +29,7 @@ export function findLastTag(name: string, tags: string[], format?: string): stri
   const versions = tags
     .filter((tag) => tag.startsWith(prefix))
     .map((tag) => tag.slice(prefix.length))
-    .filter((version) => semver.valid(version));
+    .filter((version) => semver.valid(version) === version);
   return versions.length ? formatTag(name, semver.rsort(versions)[0], format) : undefined;
 }
 
