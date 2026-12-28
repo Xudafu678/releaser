@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.5.1](https://github.com/appium/releaser/compare/v1.5.0...v1.5.1) (2026-12-28)
+
+### Miscellaneous Chores
+
+* **deps:** update @cfworker/json-schema requirement ([#12](https://github.com/appium/releaser/issues/12)) ([b7c066b](https://github.com/appium/releaser/commit/b7c066beef619fcda0abaad2d064f65a5cd6a359))
+
+
 ## [1.5.0](https://github.com/appium/releaser/compare/v1.4.1...v1.5.0) (2026-12-26)
 
 ### Features

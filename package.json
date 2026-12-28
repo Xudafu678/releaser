@@ -1,6 +1,6 @@
 {
   "name": "@appium/releaser",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Versions and releases the packages of Appium monorepos from conventional commits",
   "keywords": [
     "appium",
