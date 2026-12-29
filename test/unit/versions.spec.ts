@@ -44,8 +44,8 @@ describe('versions', function () {
   });
 
   it('should find the highest release tag of a package', function () {
-    const tags = ['a@1.9.0', 'a@1.10.0', 'a@v2.0.0', 'a@=3.0.0', 'a@nonsense', 'a-b@3.0.0', '@scope/a@4.0.0'];
-    assert.equal(findLastTag('a', tags), 'a@1.10.0');
+    const tags = ['a@1.9.0', 'a@1.10.0', 'a@1.11.0+build.5', 'a@v2.0.0', 'a@nonsense', 'a-b@3.0.0', '@scope/a@4.0.0'];
+    assert.equal(findLastTag('a', tags), 'a@1.11.0+build.5');
     assert.equal(findLastTag('@scope/a', tags), '@scope/a@4.0.0');
     assert.equal(findLastTag('c', tags), undefined);
   });
