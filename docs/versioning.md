@@ -13,7 +13,8 @@ to match them, or needs a tag of the new format on the commit of its latest rele
 `--preid <id>` plans prereleases, `--graduate` turns existing prereleases into stable releases.
 
 While a package is on `0.x`, breaking changes bump the minor version rather than major (including with `--preid`). To
-promote a `0.x` package to `1.0.0`, set its manifest version to `1.0.0-0` and run with `--graduate`.
+promote a `0.x` package to `1.0.0`, set its manifest version to `1.0.0-0` (and update local dependents' ranges to
+`^1.0.0-0` so they stay linked) and run with `--graduate`.
 
 `plan` shows the result without writing anything; `--markdown` formats it for a pull request summary, `--json` for
 scripts.
