@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.5.2](https://github.com/appium/releaser/compare/v1.5.1...v1.5.2) (2026-12-30)
+
+### Bug Fixes
+
+* handle 0.x breaking prereleases and strict semver tag matching ([#10](https://github.com/appium/releaser/issues/10)) ([3f77171](https://github.com/appium/releaser/commit/3f771718d9cc30878d1bde9943f8a8411e6568b3))
+
+
 ## [1.5.1](https://github.com/appium/releaser/compare/v1.5.0...v1.5.1) (2026-12-28)
 
 ### Miscellaneous Chores
