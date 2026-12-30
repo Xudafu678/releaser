@@ -19,6 +19,9 @@ describe('versions', function () {
 
   it('should bump minor on a breaking change of a 0.x version', function () {
     assert.equal(incrementVersion('0.2.3', 'major'), '0.3.0');
+    assert.equal(incrementVersion('0.2.3', 'major', 'beta'), '0.3.0-beta.0');
+    assert.equal(incrementVersion('0.3.0-beta.1', 'major', 'beta'), '0.3.0-beta.2');
+    assert.equal(incrementVersion('0.2.4-beta.1', 'major', 'beta'), '0.3.0-beta.0');
   });
 
   it('should start a prerelease at the level', function () {
@@ -41,8 +44,8 @@ describe('versions', function () {
   });
 
   it('should find the highest release tag of a package', function () {
-    const tags = ['a@1.9.0', 'a@1.10.0', 'a@nonsense', 'a-b@3.0.0', '@scope/a@4.0.0'];
-    assert.equal(findLastTag('a', tags), 'a@1.10.0');
+    const tags = ['a@1.9.0', 'a@1.10.0', 'a@1.11.0+build.5', 'a@v2.0.0', 'a@nonsense', 'a-b@3.0.0', '@scope/a@4.0.0'];
+    assert.equal(findLastTag('a', tags), 'a@1.11.0+build.5');
     assert.equal(findLastTag('@scope/a', tags), '@scope/a@4.0.0');
     assert.equal(findLastTag('c', tags), undefined);
   });
@@ -50,7 +53,7 @@ describe('versions', function () {
   it('should name tags as the format says', function () {
     assert.equal(formatTag('a', '1.0.0', 'v{version}'), 'v1.0.0');
     assert.equal(formatTag('a', '1.0.0', '{name}-v{version}'), 'a-v1.0.0');
-    const tags = ['v1.9.0', 'v1.10.0', 'a@3.0.0', 'vnext'];
+    const tags = ['v1.9.0', 'v1.10.0', 'vv2.0.0', 'a@3.0.0', 'vnext'];
     assert.equal(findLastTag('a', tags, 'v{version}'), 'v1.10.0');
   });
 

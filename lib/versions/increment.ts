@@ -13,10 +13,10 @@ export interface CommitType {
 
 /** The version following `current`; `preid` makes it a prerelease, so leave it unset to graduate. */
 export function incrementVersion(current: string, level: BumpLevel, preid?: string): string {
-  const isZeroMajor = semver.major(current) === 0;
+  const effectiveLevel: BumpLevel = semver.major(current) === 0 && level === 'major' ? 'minor' : level;
   const next = preid
-    ? semver.inc(current, coversLevel(current, level) ? 'prerelease' : `pre${level}`, preid)
-    : semver.inc(current, isZeroMajor && level === 'major' ? 'minor' : level);
+    ? semver.inc(current, coversLevel(current, effectiveLevel) ? 'prerelease' : `pre${effectiveLevel}`, preid)
+    : semver.inc(current, effectiveLevel);
   if (!next) {
     throw new Error(`Cannot bump version ${current}`);
   }
