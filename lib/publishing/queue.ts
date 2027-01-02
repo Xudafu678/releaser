@@ -8,9 +8,8 @@ import type {PendingPackage, PublishQueue, QueueInput} from './types.js';
 export async function findUnpublished(input: QueueInput): Promise<PublishQueue> {
   const {workspaces, tags, history, registry, tagFormat} = input;
   const existing = new Set(tags);
-  const packages = sortByDependencies(
-    workspaces.filter((workspace) => !workspace.private),
-    ({dependencies}) => dependencies.keys(),
+  const packages = sortByDependencies(workspaces, ({dependencies}) => dependencies.keys()).filter(
+    (workspace) => !workspace.private,
   );
   const published = await Promise.all(packages.map(({name}) => registry.listVersions(name)));
 
